@@ -146,6 +146,12 @@ python3 -m http.server -d out 8000
 
 `jog.mod` carries `link.emscripten SDL3` and `libdir.emscripten ./prefix-emscripten/lib`.
 
+### Browser audio click-gate
+
+`sdl.audio` KEEP helpers (`OpenDefaultPlaybackStream`, `PutAudioStreamData`, …) work under Emscripten, but **browsers may keep playback silent until a user gesture** (click / tap / key on the page). Opening the device can succeed while PCM is discarded; SDL3 resumes the Web Audio context after user activation. This is autoplay policy, not a binding bug.
+
+App authors should gate first sound explicitly — e.g. a “Click to play” HTML shell before `main`, or unmute / `ResumeAudioStreamDevice` / start pushing PCM on the first in-app click or key. Full guidance: JogDocs `projects/JogSDL.md` (Emscripten → Browser audio click-gate) and [SDL3 README-emscripten — Audio](https://wiki.libsdl.org/SDL3/README-emscripten). Do not `go` from audio callbacks; push from the tick/main thread when using the KEEP stream helpers.
+
 ## Out of scope
 
 `SDL_test_*`, `SDL_oldnames`, glext dump, full stdinc dump, headers absent from 3.4.18, bindgen as a build step, Windows CI, publishing to a registry.

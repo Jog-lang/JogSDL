@@ -247,6 +247,8 @@ fn AudioSpecWrite(spec: *byte, format: u32, channels: i32, freq: i32) {
 
 // Open default playback with an AudioStream (no C callback — main-thread PutAudioStreamData).
 // Returns stream pointer; null on failure. Writes device id into out_devid[0..3] as u32 LE when non-null.
+// Browser (wasm32-emscripten): open/resume may succeed while autoplay keeps output silent until a
+// user gesture — gate first audible output in the app (see README / JogDocs projects/JogSDL.md).
 fn OpenDefaultPlaybackStream(freq: i32, channels: i32, out_devid: *byte): *byte {
     val spec = alloc(16)
     if (spec == null) {
