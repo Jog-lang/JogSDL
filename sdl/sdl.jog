@@ -53,6 +53,8 @@ enum EventTypeId {
     KeyDown = 768
     KeyUp = 769
     MouseMotion = 1024
+    MouseButtonDown = 1025
+    MouseButtonUp = 1026
 }
 
 /// Keyboard scancodes used by demos (SDL_SCANCODE_*).
