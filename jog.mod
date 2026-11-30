@@ -1,6 +1,6 @@
 # JogSDL — kind library with directory source trees (shareable .jogz).
 module jog_sdl
-version 0.1.3
+version 0.1.4
 kind library
 
 source sdl
