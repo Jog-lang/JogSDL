@@ -73,6 +73,24 @@ fn EventBuf.mouse_y(): f64 {
 }
 
 /**
+ * Vertical scroll amount for MouseWheel events (f32 at offset 28 → f64).
+ * Positive scrolls away from the user (wheel up); negative toward the user.
+ * @see https://wiki.libsdl.org/SDL3/SDL_MouseWheelEvent
+ */
+fn EventBuf.wheel_y(): f64 {
+    return f32_slot_to_f64(self.ptr + 28)
+}
+
+/**
+ * Horizontal scroll amount for MouseWheel events (f32 at offset 24 → f64).
+ * Positive scrolls right; negative scrolls left.
+ * @see https://wiki.libsdl.org/SDL3/SDL_MouseWheelEvent
+ */
+fn EventBuf.wheel_x(): f64 {
+    return f32_slot_to_f64(self.ptr + 24)
+}
+
+/**
  * Push a synthetic event onto the queue (copies from this buffer).
  * @param ev buffer whose blob is passed to SDL_PushEvent
  * @return null on success
