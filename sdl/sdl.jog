@@ -55,6 +55,7 @@ enum EventTypeId {
     MouseMotion = 1024
     MouseButtonDown = 1025
     MouseButtonUp = 1026
+    MouseWheel = 1027
 }
 
 /// Keyboard scancodes used by demos (SDL_SCANCODE_*).
@@ -64,6 +65,7 @@ enum Scancode {
     E = 8
     M = 16
     Q = 20
+    R = 21
     S = 22
     W = 26
     Escape = 41
@@ -91,12 +93,14 @@ val EVENT_WINDOW_CLOSE_REQUESTED: u32 = 528
 val EVENT_KEY_DOWN: u32 = 768
 val EVENT_KEY_UP: u32 = 769
 val EVENT_MOUSE_MOTION: u32 = 1024
+val EVENT_MOUSE_WHEEL: u32 = 1027
 val WINDOW_RESIZABLE: u64 = 32
 val SCANCODE_A: u32 = 4
 val SCANCODE_D: u32 = 7
 val SCANCODE_E: u32 = 8
 val SCANCODE_M: u32 = 16
 val SCANCODE_Q: u32 = 20
+val SCANCODE_R: u32 = 21
 val SCANCODE_S: u32 = 22
 val SCANCODE_W: u32 = 26
 val SCANCODE_ESCAPE: u32 = 41

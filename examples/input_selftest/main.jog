@@ -125,6 +125,28 @@ fn main() {
         panic("mouse f32 slot promote BAD\n")
     }
 
+    // MouseWheel layout: x @24, y @28 (f32). -1.0f = 0xBF800000 = 3212836864
+    zero_event(blob)
+    poke_u32(blob, 0, EventTypeId.MouseWheel as u32)
+    poke_u32(blob, 28, 3212836864)
+    if (ev.kind() == EventTypeId.MouseWheel) {
+        if (ev.wheel_y() == -1.0) {
+            print("MouseWheel wheel_y ok\n")
+        } else {
+            panic("MouseWheel wheel_y BAD\n")
+        }
+    } else {
+        panic("MouseWheel kind BAD\n")
+    }
+    zero_event(blob)
+    poke_u32(blob, 0, ev_key)
+    poke_u32(blob, 24, Scancode.R as u32)
+    if (ev.scancode() == Scancode.R) {
+        print("Scancode.R ok\n")
+    } else {
+        panic("Scancode.R BAD\n")
+    }
+
     win.destroy()
     Quit()
     print("input_selftest ok\n")
