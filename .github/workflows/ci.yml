@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main, v2]
+  pull_request:
+
+jobs:
+  check:
+    name: binding gates (rg-based, no build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ripgrep
+        run: sudo apt-get update && sudo apt-get install -y ripgrep
+
+      - name: SDL3 raw-extern sync gate
+        run: bash scripts/check-sdl3-sync.sh
+
+      - name: Idiomatic wrapper gate
+        run: bash scripts/check-idiomatic-sdl.sh
+
+      - name: Public API leak gate
+        run: bash scripts/check-sdl-public-api.sh

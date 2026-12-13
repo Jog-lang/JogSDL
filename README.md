@@ -155,3 +155,7 @@ App authors should gate first sound explicitly — e.g. a “Click to play” HT
 ## Out of scope
 
 `SDL_test_*`, `SDL_oldnames`, glext dump, full stdinc dump, headers absent from 3.4.18, bindgen as a build step, Windows CI, publishing to a registry.
+
+## CI
+
+`.github/workflows/ci.yml` (GitHub Actions) runs the three binding gates on linux — `check-sdl3-sync.sh`, `check-idiomatic-sdl.sh`, `check-sdl-public-api.sh` (needs ripgrep only; no SDL3 build or display).
