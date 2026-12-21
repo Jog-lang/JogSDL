@@ -38,7 +38,9 @@ fn f32_slot_to_f64(p: *byte): f64 {
     val b1 = p[1]
     val b2 = p[2]
     val b3 = p[3]
-    val bits = b0 + (b1 << 8) + (b2 << 16) + (b3 << 24)
+    // JOG-002.44: byte operands must promote to i64 before shifting — checked
+    // shifts (JOG-002.38) panic when byte-lane << count loses bits.
+    val bits = (b0 as i64) + ((b1 as i64) << 8) + ((b2 as i64) << 16) + ((b3 as i64) << 24)
     return f32bits_to_f64(bits)
 }
 
