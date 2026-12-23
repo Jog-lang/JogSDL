@@ -530,7 +530,14 @@ def map_type_root(ctype: str, name_hint: str = "") -> str | None:
 
 
 def map_type_v2(ctype: str, name_hint: str = "") -> str | None:
-    """v2 uses *byte for pointers and i32 for bool."""
+    """v2 uses *byte for pointers and i32 for bool.
+
+    Note (JOG-002.11): Jog reads the full 64-bit return register for extern
+    calls regardless of declared width, while SDL3 bool only guarantees the low
+    byte. Consumers of bool returns (idiomatic sdl/ wrappers) must mask with
+    `& 255`; do NOT switch this mapping to i8/bool — that changes nothing in
+    codegen and hides the pitfall. See sdl/events/events.jog EventBuf.poll.
+    """
     t = clean_c(ctype)
     if is_fn_ptr(t) or "va_list" in t:
         return None

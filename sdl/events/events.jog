@@ -24,7 +24,8 @@ fn EventBuf.raw_ptr(): *byte {
  * @see https://wiki.libsdl.org/SDL3/SDL_PollEvent
  */
 fn EventBuf.poll(): bool {
-    return SDL_PollEvent(self.ptr) != 0
+    // SDL3 returns bool (1 byte); Jog reads the full return register, so mask.
+    return (SDL_PollEvent(self.ptr) & 255) != 0
 }
 
 /**
@@ -97,7 +98,7 @@ fn EventBuf.wheel_x(): f64 {
  * @see https://wiki.libsdl.org/SDL3/SDL_PushEvent
  */
 fn PushEvent(ev: EventBuf): SDLError? {
-    if (SDL_PushEvent(ev.raw_ptr()) == 0) {
+    if ((SDL_PushEvent(ev.raw_ptr()) & 255) == 0) {
         return last_error("PushEvent failed")
     }
     return null
@@ -112,7 +113,7 @@ fn PushEvent(ev: EventBuf): SDLError? {
  * @see https://wiki.libsdl.org/SDL3/SDL_PollEvent
  */
 fn PollEventHas(buf: *byte): bool {
-    return SDL_PollEvent(buf) != 0
+    return (SDL_PollEvent(buf) & 255) != 0
 }
 
 /**
